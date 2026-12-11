@@ -4,26 +4,22 @@
 using namespace std;
 vector<vector<int>> merge(vector<vector<int>> &intervals)
 {
-    vector<vector<int>> v = intervals;
-    vector<int> a;
-    for (int i = 0; i < intervals.size(); i++)
+    vector<vector<int>> result;
+    sort(intervals.begin(), intervals.end());
+    for (vector<int> i : intervals)
     {
-        a.push_back(intervals[i][0]);
-    }
-    sort(a.begin(), a.end());
-    vector<vector<int>> t;
-    for (int i = 1; i < intervals.size(); i++)
-    {
-        if (a[i] < v[i - 1][1])
-            cout << i << endl;
+        if (result.empty())
+        {
+            result.push_back(i);
+            continue;
+        }
+        if (result.back()[1] >= i[0])
+            result.back()[1] = max(i[1], result.back()[1]);
+        else
+            result.push_back(i);
     }
 
-    // for (int i : a)
-    // {
-    //     cout << i << endl;
-    // };
-
-    return intervals;
+    return result;
 }
 int main()
 {
