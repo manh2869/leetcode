@@ -16,7 +16,7 @@ bool canJump(vector<int> &nums)
 }
 int main()
 {
-    vector<int> v{1, 1, 2, 2, 0, 1, 1};
+    vector<int> v{5, 4, 3, 2, 1, 0, 1};
     cout << canJump(v) << endl;
     return 0;
 }
