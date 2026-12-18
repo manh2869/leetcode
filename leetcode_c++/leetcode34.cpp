@@ -1,31 +1,32 @@
 #include <iostream>
 #include <vector>
 using namespace std;
-vector<int> searchRange(vector<int> &nums, int target)
+int searchRange(vector<int> &nums, int target)
 {
-    vector<int> v;
-    int l = 0, k = 0;
-    for (int i = 0; i < nums.size(); i++)
+
+    // vector<int> v;
+    int l = 0, r = nums.size();
+    int mid = (l + r) / 2;
+    while (l < r)
     {
-        if (nums[i] == target)
+        if (nums[mid] == target)
+            return mid;
+        if (nums[mid] < target)
         {
-            l = i;
-            k = i;
-            break;
+            l = mid + 1;
         }
+        else
+        {
+            r = mid;
+        }
+        mid = (l + r) / 2;
     }
-    while (nums[l] == nums[k])
-    {
-        k++;
-    }
-    // cout << l << "  " << k << endl;
-    v.push_back(l);
-    v.push_back(k);
-    return v;
+
+    return -1;
 }
 int main()
 {
-    vector<int> nums = {5, 7, 7, 8, 8, 8, 8, 8, 8, 10};
-    int target = 8;
-    searchRange(nums, target);
+    vector<int> nums = {5, 7, 7, 8, 8, 8, 8, 8, 8, 9, 10, 12, 32, 56, 323};
+    int target = 32;
+    cout << searchRange(nums, target) << endl;
 }
