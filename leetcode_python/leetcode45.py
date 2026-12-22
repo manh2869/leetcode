@@ -5,7 +5,7 @@ def jump(nums):
     jump = 0
 
     while right < len(nums) - 1:
-
+        
         farthest = 0
 
         for i in range(left, right + 1):

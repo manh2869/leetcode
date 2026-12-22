@@ -12,11 +12,11 @@ int maxSubArray(vector<int> &nums)
         current = max(nums[i], current + nums[i]);
         answer = max(answer, current);
     }
+    return 0;
 }
 int main()
 {
     vector<int> a = {-2, 1};
     cout << maxSubArray(a) << endl;
-
     return 0;
 }

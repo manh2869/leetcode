@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <queue>
 #include <vector>
+
 using namespace std;
 
 bool recursion(vector<vector<char>> &board, string word, int x, int y, int i, vector<vector<bool>> &visited)

@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+
 using namespace std;
 vector<vector<int>> merge(vector<vector<int>> &intervals)
 {
@@ -13,6 +14,7 @@ vector<vector<int>> merge(vector<vector<int>> &intervals)
             result.push_back(i);
             continue;
         }
+
         if (result.back()[1] >= i[0])
             result.back()[1] = max(i[1], result.back()[1]);
         else
