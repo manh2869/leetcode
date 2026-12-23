@@ -20,19 +20,20 @@ struct TreeNode
     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
 };
 
-int main()
+TreeNode *sortedListToBST(ListNode *head)
 {
-    ListNode *head = new ListNode(3, new ListNode(4, new ListNode(5, new ListNode(6, NULL))));
     ListNode *temp = head;
+    TreeNode *root;
     while (temp != nullptr)
     {
         cout << temp->val << endl;
         temp = temp->next;
     }
+    return root;
 }
 
-
-TreeNode *sortedListToBST(ListNode *head)
+int main()
 {
-    
+    ListNode *head = new ListNode(3, new ListNode(4, new ListNode(5, new ListNode(6, NULL))));
+    sortedListToBST(head);
 }
