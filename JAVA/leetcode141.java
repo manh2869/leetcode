@@ -2,7 +2,7 @@ package JAVA;
 
 import java.util.*;
 
-public class leetcode {
+public class leetcode141 {
     public static void main() {
         ListNode head = new ListNode(1, new ListNode(2, new ListNode(3, new ListNode(4, null))));
         Vector<Integer> v = new Vector<>();
