@@ -1,7 +1,5 @@
-package JAVA;
-
 import java.util.*;
-// import java..*;
+
 
 public class leetcode142 {
     public static void main(String[] arg) {
