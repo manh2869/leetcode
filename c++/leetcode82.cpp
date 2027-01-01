@@ -11,14 +11,36 @@ struct ListNode
 
 ListNode *deleteDuplicates(ListNode *head)
 {
-    ListNode *temp = head;
-    while (temp)
+    ListNode dummy(0);
+    dummy.next = head;
+
+    ListNode *prev = &dummy;
+    ListNode *curr = head;
+
+    while (curr != nullptr)
     {
-        cout << temp->val << endl;
-        temp = temp->next;
+
+        if (curr->next != nullptr &&
+            curr->val == curr->next->val)
+        {
+
+            while (curr->next != nullptr &&
+                   curr->val == curr->next->val)
+            {
+                curr = curr->next;
+            }
+
+            prev->next = curr->next;
+        }
+        else
+        {
+            prev = curr;
+        }
+
+        curr = curr->next;
     }
 
-    return head;
+    return dummy.next;
 }
 int main()
 {
